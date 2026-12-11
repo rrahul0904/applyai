@@ -36,7 +36,7 @@ jobs:
   predeploy:
     name: Repository-controlled predeploy certification
     needs: contract
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     env:
       REQUIRE_REAL_INVENTORY: "0"
       CI: "true"

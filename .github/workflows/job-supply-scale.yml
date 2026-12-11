@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scheduler-scale:
     name: PostgreSQL source scheduler (${{ matrix.sources }} sources)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     timeout-minutes: 45
     strategy:
       fail-fast: true

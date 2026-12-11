@@ -16,7 +16,7 @@ concurrency:
 jobs:
   certify:
     name: Fresh clone local certification
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

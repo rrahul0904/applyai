@@ -20,7 +20,7 @@ concurrency:
 jobs:
   benchmark:
     name: PostgreSQL search benchmark (${{ matrix.rows }} jobs)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     timeout-minutes: 70
     strategy:
       fail-fast: true

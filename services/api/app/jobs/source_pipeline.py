@@ -293,6 +293,7 @@ class RegisteredSourceIngestionPipeline:
                             "validation_warnings": list(validation.warnings),
                             "source_metadata": raw.source_metadata,
                             "last_verified_at": utcnow().isoformat(),
+                            "last_verified_run_id": str(run.id),
                         }
                     )
                     posting_source.checkpoint = checkpoint

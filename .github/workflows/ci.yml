@@ -93,7 +93,7 @@ jobs:
 
   openapi-contract:
     name: OpenAPI contract drift
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
@@ -128,7 +128,7 @@ jobs:
 
   api-migrations:
     name: API migration validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     services:
       postgres:
         image: postgres:17
@@ -168,7 +168,7 @@ jobs:
 
   api-tests:
     name: API tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     services:
       postgres:
         image: postgres:17
@@ -245,7 +245,7 @@ jobs:
 
   candidate-e2e:
     name: Candidate MVP Playwright
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Matches the pinned CPython 3.12.11 build
     services:
       postgres:
         image: postgres:17

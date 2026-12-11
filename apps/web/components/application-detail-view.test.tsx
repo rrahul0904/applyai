@@ -129,22 +129,6 @@ describe("ApplicationDetailView", () => {
     });
   });
 
-  it("enables calendar export only for saved dates", async () => {
-    renderApplicationDetail();
-    const button = await screen.findByRole("button", { name: "Export saved dates (.ics)" });
-    expect((button as HTMLButtonElement).disabled).toBe(true);
-  });
-
-  it("makes saved interview dates available for calendar export", async () => {
-    vi.mocked(api.applications.detail).mockResolvedValue({
-      ...application,
-      tracker: { ...application.tracker!, interview_at: "2026-12-13T17:00:00Z" },
-    });
-    renderApplicationDetail();
-    const button = await screen.findByRole("button", { name: "Export saved dates (.ics)" });
-    expect((button as HTMLButtonElement).disabled).toBe(false);
-  });
-
   it("renders timeline and persisted notes", async () => {
     renderApplicationDetail();
 

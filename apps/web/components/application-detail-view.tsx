@@ -11,7 +11,6 @@ import { ApplicationAgentPanel } from "@/components/application-agent-panel";
 import { ApplicationSubmissionPanel } from "@/components/application-submission-panel";
 import { Badge, Button, Card, ErrorState, Field, Input, NativeSelect, PageHeader, Skeleton, Textarea } from "@/components/ui";
 import { formatDate, titleCase } from "@/lib/utils";
-import { buildApplicationCalendar, downloadApplicationCalendar } from "@/lib/application-calendar";
 
 const statuses = ["PREPARING", "READY", "APPLIED", "RECRUITER_SCREEN", "ASSESSMENT", "INTERVIEW", "FINAL_INTERVIEW", "OFFER", "REJECTED", "WITHDRAWN"];
 
@@ -96,8 +95,6 @@ export function ApplicationDetailView({ applicationId }: { applicationId: string
 
   const app = application.data;
   const posting = job.data;
-  const calendarInput = { applicationId, title: posting.title, company: posting.company_name, tracker: app.tracker };
-  const hasCalendar = Boolean(buildApplicationCalendar(calendarInput));
   const shareHref = `/resume/signals?jobId=${encodeURIComponent(posting.id)}&applicationId=${encodeURIComponent(applicationId)}&label=${encodeURIComponent(`${posting.company_name} — ${posting.title}`)}&channel=application`;
   return (
     <>
@@ -195,16 +192,6 @@ export function ApplicationDetailView({ applicationId }: { applicationId: string
                 {trackerMutation.isPending ? "Saving…" : "Save opportunity details"}
               </Button>
             </form>
-            <Button variant="secondary" size="small" type="button" disabled={!hasCalendar || trackerMutation.isPending} onClick={() => {
-              const calendar = buildApplicationCalendar(calendarInput);
-              if (!calendar) return;
-              try {
-                downloadApplicationCalendar(calendar);
-              } catch {
-                toast.error("We couldn't export the calendar.");
-              }
-            }}><CalendarDays size={15} />Export saved dates (.ics)</Button>
-            <p className="muted" style={{ fontSize: 12 }}>Save opportunity details first. Only saved dates, job title and company are exported. Import the file into your calendar; no account connection is needed.</p>
             <div className="facts-list">
               <div className="fact-row"><CalendarDays size={17} /><div><strong>Started</strong><span>{formatDate(app.created_at)}</span></div></div>
               <div className="fact-row"><CalendarDays size={17} /><div><strong>Last updated</strong><span>{formatDate(app.updated_at)}</span></div></div>
